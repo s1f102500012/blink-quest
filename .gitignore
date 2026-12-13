@@ -1,0 +1,13 @@
+node_modules/
+.env*
+*.key
+*.pem
+.DS_Store
+*.log
+recordings/
+DEV-draft.md
+demo-script.md
+Practice-preview.mp4
+
+.playwright-cli/
+Phone.png

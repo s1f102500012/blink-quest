@@ -1,0 +1,46 @@
+<!doctype html><html lang="en" data-ready="%%READY%%"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="consent" content="%%TOKEN%%"><link rel="icon" href="data:,">
+<title>Blink Quest · Natsuki</title><link rel="stylesheet" href="style.css">
+</head><body>
+<main><section id="stage" aria-label="Flight route">
+<canvas aria-hidden="true"></canvas><div class="tools">
+<button id="audio" class="icon" aria-label="Sound" title="Sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/><path class="off" d="M16 10l5 5m0-5-5 5"/><path class="on" d="M16 9q2 3 0 6M19 6q5 6 0 12"/></svg></button>
+<button id="settings" class="icon" aria-label="Controls" title="Controls"><svg viewBox="0 0 24 24"><path d="M3 7h8m5 0h5M3 17h4m5 0h9"/><circle cx="13.5" cy="7" r="2.7"/><circle cx="9.5" cy="17" r="2.7"/></svg></button>
+<button id="pause" class="icon" hidden title="Pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 6v12M16 6v12" stroke-width="4"/></svg></button></div>
+<div id="overlay"><div class="copy"><h1 id="headline" aria-label="Blink Quest">
+<svg class="logo" viewBox="0 0 382 266" aria-hidden="true">
+<g transform="rotate(-7 194 140) skewX(-9)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#fff3d0" stroke-width="21">
+<path d="M93 34L89 112M75 41C127 8 176 56 96 70C171 54 151 126 85 111 M174 26L169 110 M207 61L204 109 M242 61L240 110C243 62 289 37 285 83L284 109 M323 24L317 110 M321 89L360 59 M337 78L363 110"/>
+</g>
+<path fill="#ffcd6e" d="M209 13Q211 29 227 31Q211 34 209 50Q206 34 191 31Q206 29 209 13"/>
+<g stroke="#ffcb64" stroke-width="21">
+<path d="M97 142C38 133 24 223 73 224C121 225 139 144 97 142Z M86 204Q113 248 163 238 M154 168C137 241 186 221 192 175L190 215 M228 196C290 191 244 139 224 183C211 218 240 224 254 210 M313 168C295 158 271 178 296 189C324 201 310 222 280 213 M355 142L350 201Q348 221 372 209 M337 169L375 164"/>
+</g>
+<path fill="#ffcb64" d="M114 239Q133 244 205 231Q168 251 131 248Z"/>
+</g>
+<path d="M35 13Q36 32 54 33Q37 35 35 53Q33 35 16 33Q34 32 35 13M354 215Q356 229 369 231Q356 233 354 248Q352 233 339 231Q352 229 354 215" fill="#fff4c9"/></svg></h1>
+<p id="lead" role="status" hidden></p>
+<div class="actions"><button class="warm" id="play" aria-label="Play without camera"><svg viewBox="0 0 18 18"><path d="M4 2L16 9L4 16Z" fill="currentColor"/></svg><span>Play</span></button>
+<button id="live"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>Use blinks</button></div>
+</div></div>
+<div class="hud" hidden><div class="score"><i>✦</i> <span id="count">00</span> <small>/ 16</small></div><div id="ticks"></div></div>
+<div id="tip" role="status" hidden></div>
+<div id="deck" hidden><div id="signal" hidden><strong id="source">Live camera</strong><div id="trace" aria-hidden="true"></div><span id="quality"></span></div>
+<button id="stop" hidden>Stop camera</button>
+<button id="switch" class="warm" disabled><svg viewBox="0 0 24 24"><path d="M7 20V4m-5 5 5-5 5 5m5-5v16m-5-5 5 5 5-5"/></svg>Switch <kbd>Space</kbd></button></div>
+</section></main>
+<dialog id="prefs"><h2>Flight controls</h2><label><span>Wait before a miss</span><input id="assist" type="checkbox" checked></label>
+<label><span>Reduced motion</span><input type="checkbox" id="reduced"></label>
+<label><span>Blink command</span><select id="gesture"><option value="double">Double blink</option><option value="single">Single blink</option></select></label>
+<label><span>Double blink window</span><select id="timing"><option value="480">480 ms</option><option value="680" selected>680 ms</option><option value="950">950 ms</option></select></label>
+<label><span>Flight pace</span><select id="speed"><option value=".7">Relaxed</option><option value="1" selected>Standard</option><option value="1.38">Fast</option></select></label>
+<p>Collect 16 lights. Tap or press Space to change paths. P pauses. Esc stops the camera.</p><p id="version">SmartSpectra 3.5.0 · Camera off</p><button class="warm" id="apply">Done</button></dialog>
+<dialog id="consent"><h2>Use the camera?</h2>
+<p>The default camera will look for blinks. Make sure you are the only person in view. Start only if you agree.</p>
+<p>SmartSpectra requests blink detection with telemetry off. Presage requires network authentication. This app keeps no photos, video or eye history on disk. Status and timing stay in memory during play. No medical use.</p>
+<p>Stop at any time, switch tabs, or finish the flight to release the camera. Sessions are limited to three minutes.</p>
+<p id="keynote"></p>
+<div class="actions"><button class="warm" id="yes">I agree · Start camera</button><button id="cancel">Cancel</button></div></dialog>
+<script type="module" src="app.mjs"></script></body></html>
