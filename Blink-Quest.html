@@ -175,7 +175,8 @@ function sky(canvas){
    const x=rand()*w,y=rand()*h*.55;glow(x,y,rand()*9+6,'#ffd9c557');
    if(i%3===0)star(x,y,2+rand()*3,'#ffeeb2')
   }
-  const m=w*(w<=h?.857:.833),n=h*(w<=h?.36:.173),r=Math.min(h*.071,w*.061);
+  const shortWide=w>h && (h<520 || w<880);
+  const m=w*(w<=h?.857:shortWide?.585:.833),n=h*(w<=h?.36:shortWide?.135:.173),r=Math.min(h*.071,w*.061);
   glow(m,n,r*3.5,'#ffd48a88');dot(m,n,r*1.2,'#fff1cb19');dot(m,n,r,grad(n-r,n+r,'#ffffec','#ffe3a3'));
   for(let i=1;i<=1;i++){c.strokeStyle='#fff1cb44';c.beginPath();c.arc(m,n,r*(1.21+.13*i),0,tau);c.stroke()}
   for(let i=0;i<17;i++)dot(m+(rand()-.5)*r*1.33,n+(rand()-.5)*r*1.23,rand()*r*.17,'#f4c28125');
