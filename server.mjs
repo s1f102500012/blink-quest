@@ -7,7 +7,7 @@ import {randomBytes} from 'node:crypto';
 const port=Number(process.env.PORT||47631),host='127.0.0.1:'+port;
 const token=randomBytes(24).toString('hex');
 function readKey(){
- try{return process.env.SMARTSPECTRA_API_KEY?.trim()||readFileSync(join(homedir,'.config','blink-quest','presage.key'),'utf8').trim()}catch{return ''}
+ try{return process.env.SMARTSPECTRA_API_KEY?.trim()||readFileSync(join(homedir(),'.config','blink-quest','presage.key'),'utf8').trim()}catch{return ''}
 }
 let running=null;
 const server=createServer((req,res)=>{
